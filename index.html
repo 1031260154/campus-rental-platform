@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>校园服装租赁平台 - 时尚租赁 经济环保</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">👔</span>
+                <span class="logo-text">校园服装租赁</span>
+            </div>
+
+            <!-- 搜索框 -->
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="搜索服装商品...">
+                <button class="search-btn" id="searchBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="nav">
+                <a href="#home" class="nav-item active">首页</a>
+                <a href="#features" class="nav-item">平台特色</a>
+                <a href="#goods" class="nav-item">服装列表</a>
+                <a href="#process" class="nav-item">租赁流程</a>
+                <a href="#reviews" class="nav-item">用户评价</a>
+                <a href="#faq" class="nav-item">常见问题</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main">
+        <!-- 轮播横幅 -->
+        <section class="hero-section">
+            <div class="carousel" id="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="carousel-content">
+                            <h1>校园服装租赁平台</h1>
+                            <p class="carousel-subtitle">时尚服装 · 经济环保 · 便捷租赁</p>
+                            <p class="carousel-desc">为大学生提供正装、礼服、演出服等服装租赁服务，让你以最低成本穿出最佳效果</p>
+                            <button class="btn btn-large btn-primary" onclick="scrollToSection('goods')">立即浏览</button>
+                            <button class="btn btn-large btn-secondary" onclick="scrollToSection('features')">了解更多</button>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="carousel-content">
+                            <h1>面试正装 租赁首选</h1>
+                            <p class="carousel-subtitle">专业品质 · 多种尺码</p>
+                            <p class="carousel-desc">提供男装西服、女装职业套装，定期干洗消毒，让你自信面对每一次面试</p>
+                            <button class="btn btn-large btn-primary" onclick="scrollToSection('goods')">查看正装</button>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="carousel-content">
+                            <h1>毕业礼服 完美时刻</h1>
+                            <p class="carousel-subtitle">学士服 · 晚礼服 · 舞台服</p>
+                            <p class="carousel-desc">毕业季、舞台表演、重要场合，我们提供各类礼服服装，让你闪耀全场</p>
+                            <button class="btn btn-large btn-primary" onclick="scrollToSection('goods')">探索礼服</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 轮播指示器 -->
+                <div class="carousel-indicators">
+                    <button class="indicator active" data-slide="0"></button>
+                    <button class="indicator" data-slide="1"></button>
+                    <button class="indicator" data-slide="2"></button>
+                </div>
+
+                <!-- 轮播箭头 -->
+                <button class="carousel-arrow carousel-arrow-prev" id="prevSlide">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M15 18l-6-6 6-6"></path>
+                    </svg>
+                </button>
+                <button class="carousel-arrow carousel-arrow-next" id="nextSlide">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M9 18l6-6-6-6"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- 平台数据统计 -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-icon">👔</div>
+                        <div class="stat-number" id="statUsers">10,000+</div>
+                        <div class="stat-label">服务用户</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">👗</div>
+                        <div class="stat-number" id="statGoods">2,000+</div>
+                        <div class="stat-label">可租服装</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-number" id="statRentals">30,000+</div>
+                        <div class="stat-label">租赁次数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">🌱</div>
+                        <div class="stat-number" id="statSavings">¥500,000+</div>
+                        <div class="stat-label">用户节省</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 平台特色介绍 -->
+        <section class="features-section" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">平台特色</h2>
+                    <p class="section-subtitle">为什么选择我们的服装租赁平台？</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h3 class="feature-title">便捷高效</h3>
+                        <p class="feature-desc">在线预约、快速取还，全程数字化操作，让服装租赁变得简单快捷</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3 class="feature-title">价格实惠</h3>
+                        <p class="feature-desc">租金低廉，押金合理，相比购买服装节省90%以上的费用</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡️</div>
+                        <h3 class="feature-title">卫生保障</h3>
+                        <p class="feature-desc">每件服装归还后专业干洗消毒，确保干净卫生，让您穿得放心</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👔</div>
+                        <h3 class="feature-title">尺码齐全</h3>
+                        <p class="feature-desc">提供XS到XXXL全尺码，满足不同身材同学的需求</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3 class="feature-title">品类丰富</h3>
+                        <p class="feature-desc">正装、礼服、演出服、日常休闲等，覆盖各种场合服装需求</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3 class="feature-title">优质服务</h3>
+                        <p class="feature-desc">7×24小时客服在线，专业团队保障服务质量，贴心穿搭建议</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 热门推荐区域 -->
+        <section class="hot-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">🔥 热门推荐</h2>
+                    <p class="section-subtitle">最受同学欢迎的服装商品</p>
+                </div>
+
+                <div class="hot-grid" id="hotGrid">
+                    <div class="hot-card">
+                        <div class="hot-badge">HOT</div>
+                        <div class="hot-image">👔</div>
+                        <div class="hot-content">
+                            <h4 class="hot-title">男士面试正装</h4>
+                            <p class="hot-price">¥15/天 · 押金¥300</p>
+                            <div class="hot-stats">
+                                <span>🔥 热度 9.8</span>
+                                <span>📊 租出 2,345次</span>
+                            </div>
+                            <button class="hot-btn" onclick="scrollToSection('goods')">立即租赁</button>
+                        </div>
+                    </div>
+                    <div class="hot-card">
+                        <div class="hot-badge">NEW</div>
+                        <div class="hot-image">👗</div>
+                        <div class="hot-content">
+                            <h4 class="hot-title">女士职业套装</h4>
+                            <p class="hot-price">¥18/天 · 押金¥350</p>
+                            <div class="hot-stats">
+                                <span>🔥 热度 9.6</span>
+                                <span>📊 租出 1,876次</span>
+                            </div>
+                            <button class="hot-btn" onclick="scrollToSection('goods')">立即租赁</button>
+                        </div>
+                    </div>
+                    <div class="hot-card">
+                        <div class="hot-image">🎓</div>
+                        <div class="hot-content">
+                            <h4 class="hot-title">学士服套装</h4>
+                            <p class="hot-price">¥20/天 · 押金¥200</p>
+                            <div class="hot-stats">
+                                <span>🔥 热度 9.5</span>
+                                <span>📊 租出 1,234次</span>
+                            </div>
+                            <button class="hot-btn" onclick="scrollToSection('goods')">立即租赁</button>
+                        </div>
+                    </div>
+                    <div class="hot-card">
+                        <div class="hot-badge">HOT</div>
+                        <div class="hot-image">👰</div>
+                        <div class="hot-content">
+                            <h4 class="hot-title">晚礼服</h4>
+                            <p class="hot-price">¥50/天 · 押金¥800</p>
+                            <div class="hot-stats">
+                                <span>🔥 热度 9.3</span>
+                                <span>📊 租出 987次</span>
+                            </div>
+                            <button class="hot-btn" onclick="scrollToSection('goods')">立即租赁</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 服务流程 -->
+        <section class="process-section" id="process">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">租赁流程</h2>
+                    <p class="section-subtitle">简单四步，轻松完成服装租赁</p>
+                </div>
+
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">🔍</div>
+                        <h3 class="step-title">浏览服装</h3>
+                        <p class="step-desc">选择分类，浏览丰富的服装库，选择心仪的服装</p>
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">📝</div>
+                        <h3 class="step-title">选择尺码</h3>
+                        <p class="step-desc">选择尺码和租赁天数，提交租赁申请</p>
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">💳</div>
+                        <h3 class="step-title">支付押金</h3>
+                        <p class="step-desc">支付押金，完成订单确认</p>
+                    </div>
+                    <div class="process-arrow">→</div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-icon">🎉</div>
+                        <h3 class="step-title">取货归还</h3>
+                        <p class="step-desc">到店试穿取货，使用完毕按时归还，退还押金</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 服装列表区域（渲染后端返回的商品数据） -->
+        <section class="goods-section" id="goods">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">👔 服装列表</h2>
+                    <p class="section-subtitle">浏览所有可租赁服装</p>
+                </div>
+
+                <!-- 分类筛选区域 -->
+                <div class="category-section">
+                    <div class="category-tabs" id="categoryTabs">
+                        <!-- 分类标签将通过JS动态渲染 -->
+                        <button class="category-tab active" data-id="all">全部</button>
+                    </div>
+                </div>
+
+                <!-- 加载动画 -->
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="loading-spinner"></div>
+                    <p>加载中...</p>
+                </div>
+
+                <!-- 错误提示 -->
+                <div class="error-message" id="errorMessage" style="display: none;"></div>
+
+                <!-- 商品网格 -->
+                <div class="goods-grid" id="goodsGrid">
+                    <!-- 商品卡片将通过JS动态渲染 -->
+                </div>
+
+                <!-- 空数据提示 -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">👔</div>
+                    <p>暂无服装数据</p>
+                    <p class="empty-hint">请稍后刷新或联系客服</p>
+                </div>
+
+                <!-- 分页控件 -->
+                <div class="pagination" id="pagination" style="display: none;">
+                    <button class="pagination-btn prev" id="prevPage" disabled>上一页</button>
+                    <div class="pagination-pages" id="paginationPages"></div>
+                    <button class="pagination-btn next" id="nextPage">下一页</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 用户评价 -->
+        <section class="reviews-section" id="reviews">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">💬 用户评价</h2>
+                    <p class="section-subtitle">听听同学们怎么说</p>
+                </div>
+
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-avatar">👨‍🎓</div>
+                            <div class="review-info">
+                                <h4 class="review-name">张同学</h4>
+                                <p class="review-major">计算机专业 · 大三</p>
+                            </div>
+                            <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <p class="review-content">"面试正装租借非常方便，尺码刚好合适，衣服干净整洁，价格比外面便宜很多，强烈推荐给准备面试的同学！"</p>
+                        <div class="review-meta">
+                            <span>租赁商品：男士面试正装</span>
+                            <span>2026-03-10</span>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-avatar">👩‍🎓</div>
+                            <div class="review-info">
+                                <h4 class="review-name">李同学</h4>
+                                <p class="review-major">新闻专业 · 大四</p>
+                            </div>
+                            <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                        </div>
+                        <p class="review-content">"毕业典礼租的学士服质量很好，而且租还流程很简单，不用自己买一套穿一次就闲置的平台服务太贴心了！"</p>
+                        <div class="review-meta">
+                            <span>租赁商品：学士服套装</span>
+                            <span>2026-03-08</span>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-avatar">👩‍🎓</div>
+                            <div class="review-info">
+                                <h4 class="review-name">王同学</h4>
+                                <p class="review-major">艺术设计 · 大二</p>
+                            </div>
+                            <div class="review-rating">⭐⭐⭐⭐</div>
+                        </div>
+                        <p class="review-content">"学院晚会租了晚礼服，款式很新，穿起来也很合身。同学都说好看，还帮我们搭配了配饰，服务超赞！"</p>
+                        <div class="review-meta">
+                            <span>租赁商品：晚礼服</span>
+                            <span>2026-03-05</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 常见问题 FAQ -->
+        <section class="faq-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">❓ 常见问题</h2>
+                    <p class="section-subtitle">解答您的疑问</p>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>如何租赁服装？</h4>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>浏览服装列表 → 选择心仪服装 → 选择尺码 → 点击"立即租赁" → 选择租赁天数 → 提交申请 → 支付押金 → 到店取货使用</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>服装尺码如何选择？</h4>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>我们提供XS到XXXL全尺码，每个商品详情页都有详细的尺码表。建议提前到店试穿，确保尺码合适后再租赁。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>服装卫生如何保障？</h4>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>每件服装归还后都会进行专业干洗消毒处理，确保干净卫生。如有特殊要求，可联系我们进行额外清洁服务。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>押金什么时候退还？</h4>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>归还服装并确认无损后，押金将在1-3个工作日内原路退回到您的支付账户。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>服装损坏或污渍如何处理？</h4>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>正常使用产生的小污渍可由我们处理。如有严重损坏或污渍，根据损坏程度和服装价值，可能会从押金中扣除相应赔偿费用。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>可以提前归还吗？</h4>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>可以的。提前归还时，租金按实际使用天数计算，多退少补，押金同样会正常退还。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h4>超过归还时间会怎样？</h4>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>超时需支付延期费用，按原租金的1.5倍计算。建议提前联系客服申请延期，避免产生额外费用。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 租赁申请弹窗 -->
+        <div class="modal" id="rentalModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>租赁申请</h3>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="rental-info" id="rentalInfo">
+                        <!-- 商品信息将通过JS动态填充 -->
+                    </div>
+                    <div class="form-group">
+                        <label>选择尺码</label>
+                        <select id="sizeSelect" class="form-input">
+                            <option value="XS">XS</option>
+                            <option value="S">S</option>
+                            <option value="M" selected>M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                            <option value="XXXL">XXXL</option>
+                        </select>
+                        <small class="form-hint">请选择合适的尺码</small>
+                    </div>
+                    <div class="form-group">
+                        <label>租赁天数</label>
+                        <input type="number" id="rentalDays" value="1" min="1" max="30" class="form-input">
+                        <small class="form-hint">最多可租赁30天</small>
+                    </div>
+                    <div class="rental-notice">
+                        <h5>租赁须知</h5>
+                        <ul>
+                            <li>请选择合适尺码，建议到店试穿</li>
+                            <li>服装已干洗消毒，可放心穿着</li>
+                            <li>按时归还，超期需支付延期费</li>
+                            <li>如需延期，请提前联系客服</li>
+                            <li>损坏或污渍严重将根据情况扣除押金</li>
+                        </ul>
+                    </div>
+                    <div class="total-price">
+                        <span>总租金：</span>
+                        <span class="price" id="totalPrice">¥0</span>
+                        <small class="price-note">（不含押金）</small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancelRental">取消</button>
+                    <button class="btn btn-primary" id="confirmRental">确认租赁</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast 提示 -->
+        <div class="toast" id="toast"></div>
+    </main>
+
+    <!-- 底部区域 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="logo-icon">👔</span>
+                        <span class="logo-text">校园服装租赁</span>
+                    </div>
+                    <p>致力于为大学生提供便捷的服装租赁服务，推动服装循环利用，节约资源，共建绿色校园。</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">微信</a>
+                        <a href="#" class="social-link">微博</a>
+                        <a href="#" class="social-link">QQ</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <p><a href="#">平台简介</a></p>
+                    <p><a href="#">团队介绍</a></p>
+                    <p><a href="#">发展历程</a></p>
+                    <p><a href="#">加入我们</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>服务支持</h4>
+                    <p><a href="#">帮助中心</a></p>
+                    <p><a href="#">尺码指南</a></p>
+                    <p><a href="#">售后政策</a></p>
+                    <p><a href="#">联系客服</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>联系方式</h4>
+                    <p>📞 客服电话：400-XXX-XXXX</p>
+                    <p>📧 邮箱：service@campus-clothing.com</p>
+                    <p>📍 地址：XX大学创业园</p>
+                    <p>⏰ 服务时间：9:00-21:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 校园服装租赁平台 版权所有 | 备案号：XX-XXXXXXXX</p>
+                <p class="footer-links">
+                    <a href="#">隐私政策</a> | <a href="#">用户协议</a> | <a href="#">ICP备案</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="backToTop">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M18 15l-6-6-6 6"></path>
+        </svg>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

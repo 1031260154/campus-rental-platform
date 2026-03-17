@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>商品详情 - 校园服装租赁平台</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header detail-header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">👔</span>
+                <span class="logo-text">校园服装租赁</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-item">首页</a>
+                <a href="index.html#goods" class="nav-item active">服装列表</a>
+                <a href="index.html#faq" class="nav-item">常见问题</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main detail-main">
+        <section class="detail-page-section">
+            <div class="container" id="detailPageContent"></div>
+        </section>
+        <div class="toast" id="toast"></div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('click', function (e) {
+            if (e.target.matches('.detail-actions .btn.btn-primary')) {
+                const params = new URLSearchParams(window.location.search);
+                const id = params.get('id');
+                if (id) {
+                    e.preventDefault();
+                    openDetailRentalModal(Number(id));
+                }
+            }
+        });
+    </script>
+</body>
+</html>
